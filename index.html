@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso al Curso</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:  #0D1B2A;
+    --navy2: #162236;
+    --gold:  #E9A84C;
+    --gold2: #F0BE7A;
+    --red:   #E05252;
+    --muted: #7A8CA0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 60%, #162A48, #0D1B2A 55%, #09121e);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Partículas decorativas de fondo */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 20%, rgba(233,168,76,.35) 0%, transparent 100%),
+      radial-gradient(1px   1px   at 55% 10%, rgba(255,255,255,.12) 0%, transparent 100%),
+      radial-gradient(2px   2px   at 80% 45%, rgba(233,168,76,.2)  0%, transparent 100%),
+      radial-gradient(1px   1px   at 35% 80%, rgba(255,255,255,.1) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 75%, rgba(233,168,76,.25) 0%, transparent 100%),
+      radial-gradient(1px   1px   at 70% 88%, rgba(255,255,255,.08) 0%, transparent 100%),
+      radial-gradient(2px   2px   at 5%  60%, rgba(255,255,255,.07) 0%, transparent 100%);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    width: 100%; max-width: 430px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45);
+    position: relative; overflow: hidden;
+    animation: rise .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(28px) scale(.92); opacity: 0; }
+    to   { transform: translateY(0)    scale(1);   opacity: 1; }
+  }
+
+  /* Línea dorada superior */
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold));
+  }
+
+  /* ── PANEL DE VALIDACIÓN ── */
+  #panelValidacion { padding: 44px 38px 36px; text-align: center; }
+
+  .badge {
+    width: 74px; height: 74px; margin: 0 auto 22px;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 24px rgba(13,27,42,.3);
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 27px; color: var(--navy); margin-bottom: 8px;
+  }
+
+  .subtitulo {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.65; margin-bottom: 30px;
+  }
+
+  label.campo-label {
+    display: block; text-align: left;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.1px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+
+  #codeInput {
+    width: 100%; padding: 15px 18px;
+    border: 2px solid #E2E8F0; border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 4px; text-align: center; text-transform: uppercase;
+    color: var(--navy); background: #FAFBFC;
+    transition: border-color .25s, box-shadow .25s;
+    outline: none; margin-bottom: 16px;
+  }
+  #codeInput::placeholder { letter-spacing: 1px; font-weight: 400; color: #BCC8D4; font-size: 14px; }
+  #codeInput:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(233,168,76,.15); background: #fff; }
+  #codeInput.shake { animation: shake .35s ease; border-color: var(--red); }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-8px); }
+    60%     { transform: translateX(8px); }
+    80%     { transform: translateX(-4px); }
+  }
+
+  #btnEntrar {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    color: var(--gold2); border: none; border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: .4px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(13,27,42,.32);
+    transition: transform .15s, box-shadow .15s;
+  }
+  #btnEntrar:hover  { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(13,27,42,.38); }
+  #btnEntrar:active { transform: scale(.98); }
+
+  #errorMsg {
+    min-height: 20px; margin-top: 12px;
+    font-size: 13px; font-weight: 500; color: var(--red);
+  }
+
+  .pie {
+    margin-top: 24px; padding-top: 18px;
+    border-top: 1px solid #EDF0F5;
+    font-size: 12px; color: var(--muted); line-height: 1.7;
+  }
+  .pie a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .pie a:hover { text-decoration: underline; }
+
+  /* ── PANEL DE CARGA ── */
+  #panelCargando {
+    display: none;
+    padding: 60px 38px;
+    text-align: center; flex-direction: column;
+    align-items: center; gap: 22px;
+  }
+
+  .spinner {
+    width: 52px; height: 52px;
+    border: 4px solid #EDF0F5;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: girar .8s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  #panelCargando p {
+    font-size: 15px; color: var(--navy);
+    font-weight: 600;
+  }
+  #panelCargando span {
+    font-size: 13px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ── PANEL 1: formulario de código ── -->
+  <div id="panelValidacion">
+    <div class="badge">🔑</div>
+    <h2>Accede a tu Curso</h2>
+    <p class="subtitulo">Ingresa el código personal que recibiste<br>en tu correo tras realizar el pago.</p>
+
+    <label class="campo-label" for="codeInput">Código de acceso</label>
+    <input
+      type="text" id="codeInput"
+      placeholder="Ej: INGLES-001"
+      autocomplete="off" spellcheck="false"
+      onkeydown="if(event.key==='Enter') validarCodigo()"
+    >
+
+    <button id="btnEntrar" onclick="validarCodigo()">Entrar al curso &nbsp;→</button>
+    <p id="errorMsg"></p>
+
+    <div class="pie">
+      ¿Problemas con tu código? Escríbeme a
+      <!-- ✏️ Cambia por tu correo -->
+      <a href="dulcemariavisuals@gmail.com">tucorreo@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- ── PANEL 2: cargando antes de redirigir ── -->
+  <div id="panelCargando">
+    <div class="spinner"></div>
+    <p>¡Código verificado!</p>
+    <span>Redirigiendo a tu curso…</span>
+  </div>
+
+</div>
+
+
+<script>
+// ╔══════════════════════════════════════════════════════╗
+// ║          ✏️  SECCIÓN DE CONFIGURACIÓN               ║
+// ║          Solo edita dentro de este bloque           ║
+// ╚══════════════════════════════════════════════════════╝
+
+// 1) URL CIFRADA DE TU CURSO EN WIX
+//    Para obtenerla: abre cualquier navegador, presiona F12,
+//    ve a la pestaña "Consola" y escribe exactamente esto:
+//
+//      btoa("https://www.TU-SITIO-WIX.com/curso")
+//
+//    Presiona Enter, copia el resultado (texto largo con letras y =)
+//    y pégalo abajo entre las comillas:
+const URL_CIFRADA = 'aHR0cHM6Ly9kdWxjZW1hcmlhdmlzdWFscy53aXhzaXRlLmNvbS9kbS12aXN1YWxzL2N1cnNv';
+
+// 2) CÓDIGOS VÁLIDOS — uno por cada alumno que haya pagado
+//    Puedes usar el formato que quieras: INGLES-001, ALUMNA-MARIA, etc.
+const CODIGOS_VALIDOS = [
+  'QG2Q-GGZS-SERG',
+  '6TVZ-HRQ2-9646',
+  'EXEY-GMR9-7NKX',
+  'R3Z6-VH8D-YMLX',
+  '2S9Q-FJKK-QQ8Y',
+  // Agrega más aquí...
+];
+
+// ╚══════════════════════════════════════════════════════╝
+//   NO TOQUES NADA DE AQUÍ HACIA ABAJO
+// ╚══════════════════════════════════════════════════════╝
+
+const _c = CODIGOS_VALIDOS.map(x => btoa(x.toUpperCase().trim()));
+const _k = 'acceso_v2';
+
+function validarCodigo() {
+  const input    = document.getElementById('codeInput');
+  const errorMsg = document.getElementById('errorMsg');
+  const valor    = input.value.toUpperCase().trim();
+
+  errorMsg.textContent = '';
+
+  if (!valor) {
+    errorMsg.textContent = 'Por favor ingresa tu código de acceso.';
+    agitarInput(input); return;
+  }
+
+  if (_c.includes(btoa(valor))) {
+    localStorage.setItem(_k, btoa(valor));
+    irACurso();
+  } else {
+    errorMsg.textContent = 'Código incorrecto. Revisa tu correo e intenta de nuevo.';
+    agitarInput(input);
+    input.select();
+  }
+}
+
+function agitarInput(el) {
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 400);
+}
+
+function irACurso() {
+  // Cambia el panel visible
+  document.getElementById('panelValidacion').style.display = 'none';
+  document.getElementById('panelCargando').style.display   = 'flex';
+
+  // Descifra la URL y redirige tras 1.5 s
+  // (el delay hace que el usuario vea la animación y no note la URL)
+  setTimeout(() => {
+    try {
+      window.location.replace(atob(URL_CIFRADA));
+    } catch(e) {
+      document.getElementById('panelCargando').innerHTML =
+        '<p style="color:#E05252">⚠️ URL del curso no configurada.<br>Revisa el valor de URL_CIFRADA.</p>';
+    }
+  }, 1500);
+}
+
+// Al entrar: si ya validó antes en este dispositivo, pasa directo
+window.addEventListener('load', () => {
+  const g = localStorage.getItem(_k);
+  if (g && _c.includes(g)) irACurso();
+});
+</script>
+
+</body>
+</html>
